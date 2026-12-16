@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useCallback } from 'react';
+import PropTypes from 'prop-types';
 import { api } from './client';
 
 const AuthContext = createContext(null);
@@ -39,5 +40,9 @@ export function AuthProvider({ children }) {
     </AuthContext.Provider>
   );
 }
+
+AuthProvider.propTypes = {
+  children: PropTypes.node.isRequired,
+};
 
 export const useAuth = () => useContext(AuthContext);
