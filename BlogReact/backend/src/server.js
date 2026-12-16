@@ -11,6 +11,9 @@ const authRoutes = require('./routes/auth');
 const postRoutes = require('./routes/posts');
 
 const app = express();
+// Trust exactly one reverse-proxy hop (Nginx).
+app.set('trust proxy', 1);
+
 const PORT = process.env.PORT || 5000;
 
 // --- Prometheus metrics ---
