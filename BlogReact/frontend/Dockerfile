@@ -15,7 +15,20 @@ ENV VITE_API_URL=${VITE_API_URL}
 RUN npm run build
 
 # Stage 2: Serve the application using unprivileged Nginx
-FROM nginxinc/nginx-unprivileged:1.28-alpine
+FROM nginxinc/nginx-unprivileged:stable-alpine
+
+# Upgrade Alpine packages and replace pinned NGINX packages
+USER root
+
+RUN apk update && \
+    apk upgrade --no-cache && \
+    apk del nginx-module-geoip nginx-module-image-filter nginx-module-njs nginx-module-xslt && \
+    sed -i '/^nginx=/d' /etc/apk/world && \
+    apk del nginx && \
+    apk add --no-cache nginx=1.30.9-r0
+
+# Restore unprivileged execution
+USER nginx
 
 ENV BACKEND_HOST=blogapp-backend
 ENV BACKEND_PORT=5000
