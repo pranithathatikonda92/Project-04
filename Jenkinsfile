@@ -101,12 +101,12 @@ pipeline {
         stage('Build Docker Images') {
             steps {
                 sh '''
-                    docker build \
+                    docker build --no-cache \
                       -t "$BACKEND_IMAGE" \
                       -f BlogReact/backend/Dockerfile \
                       BlogReact/backend
 
-                    docker build \
+                    docker build --no-cache \
                       -t "$FRONTEND_IMAGE" \
                       -f BlogReact/frontend/Dockerfile \
                       BlogReact/frontend
