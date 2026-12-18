@@ -6,7 +6,8 @@ WORKDIR /app
 
 COPY package.json package-lock.json ./
 
-RUN npm ci --omit=dev \
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client \
+    && npm ci --omit=dev \
     && npm cache clean --force \
     && rm -rf "$(npm root -g)/npm" \
     && rm -f /usr/local/bin/npm /usr/local/bin/npx
