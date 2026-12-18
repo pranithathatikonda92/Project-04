@@ -68,6 +68,36 @@ pipeline {
             }
         }
 
+
+        stage('SonarQube Analysis') {
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner-Project04'
+
+                    withSonarQubeEnv('SonarQube-Project04') {
+                        sh """
+                            ${scannerHome}/bin/sonar-scanner \
+                              -Dsonar.projectKey=Project04-BlogReact \
+                              -Dsonar.projectName='Project 04 - BlogReact' \
+                              -Dsonar.sources=BlogReact/backend/src,BlogReact/frontend/src \
+                              -Dsonar.tests=BlogReact/backend/tests \
+                              -Dsonar.test.inclusions=**/*.test.js,**/*.spec.js \
+                              -Dsonar.javascript.lcov.reportPaths=BlogReact/backend/coverage/lcov.info \
+                              -Dsonar.exclusions=**/node_modules/**,**/dist/**,**/coverage/**
+                        """
+                    }
+                }
+            }
+        }
+
+        stage('SonarQube Quality Gate') {
+            steps {
+                timeout(time: 5, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
+
         stage('Build Docker Images') {
             steps {
                 sh '''
