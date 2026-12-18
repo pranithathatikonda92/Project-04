@@ -21,7 +21,7 @@ FROM nginxinc/nginx-unprivileged:stable-alpine
 USER root
 
 RUN apk update && \
-    apk upgrade --no-cache && \
+    apk upgrade --no-cache busybox busybox-binsh ssl_client && \
     apk del nginx-module-geoip nginx-module-image-filter nginx-module-njs nginx-module-xslt && \
     sed -i '/^nginx=/d' /etc/apk/world && \
     apk del nginx && \
